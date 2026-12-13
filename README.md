@@ -227,7 +227,7 @@ else { list_FightData.visible = false; txt_FightDataTip.text = 1035.GetLocal(...
 产物：
 
 - `dist/TeammateCheckMod/{TeammateCheckMod.dll,TeammateCheckMod.json,icon.png}`
-- `dist/TeammateCheckMod-1.2.4.zip`
+- `dist/TeammateCheckMod-1.3.0.zip`
 
 `lib/CesiumLoader.SDK.dll` 取自游戏 `AstralParty_ModLoader/sdk`（3.8.1），
 `refs/game` 是当前版本的游戏程序集，仅用于编译引用，不会打进 mod。
@@ -263,6 +263,15 @@ else { list_FightData.visible = false; txt_FightDataTip.text = 1035.GetLocal(...
 - 只处理「看别人的名片」和「当前房间的组队比对」；队伍/结算里的其他展示入口不在本版范围内。
 
 ## 更新日志
+
+### 1.3.0
+
+- 局内新增「疑似组队标识」（PR #2，贡献者 @Aperfish）：开局后战斗界面玩家头像左侧显示粉色圆形图标，
+  悬停即列出与他同组的玩家名字，图标不拦截点击。只在命中的玩家上出现，正常单排玩家不受影响。
+- 图标遵循「工具箱玩家标识」的排布：有工具箱图标时排在它左侧，左侧空间不够自动改排在下方；
+  工具箱图标隐藏后回到头像左侧。随面板开关与 F9 一起隐藏/显示。
+- 定位用「静止状态」的那个玩家槽的头像，动画中旋转/缩放的槽不参与定位，避免图标抖动；
+  面板关闭、离开对局、结算时自动清理，不残留。
 
 ### 1.2.4
 

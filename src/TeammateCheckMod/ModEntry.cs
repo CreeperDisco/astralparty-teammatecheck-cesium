@@ -86,7 +86,7 @@ namespace TeammateCheckMod
         private string _loggedSignature;
 
         public override string Name { get { return "对队友进行大调查"; } }
-        public override string Version { get { return "1.2.4"; } }
+        public override string Version { get { return "1.3.0"; } }
         public override string Author { get { return "TenkinMori"; } }
         public override string Description
         {
