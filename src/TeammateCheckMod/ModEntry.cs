@@ -561,16 +561,17 @@ namespace TeammateCheckMod
 
             string signature = string.Join("|", lines);
             bool allowed = IsPanelSceneAllowed();
-            // 这里只决定“内容是否有”——不看 _showPanel：实际显隐由 _panel.Wanted 控制，
-            // 这样 showPanel=false 时按热键也能把内容显示出来（和配置说明一致）。
-            bool hasContent = allowed && lines.Count > 0;
+            // 这里只决定“当前场景是否允许显示面板”——不看 _showPanel（实际显隐由 _panel.Wanted 控制），
+            // 也不再要求 lines.Count > 0：没有疑似组队时 ShowPairs 会显示占位「暂未发现疑似组队」，
+            // 占位面板仍可点击展开成员列表，热键也才能把它呼出来。
+            bool showPanel = allowed;
 
             // 显隐状态也要参与去重：面板被藏起来之后，即便内容没变也得重新 Show 一次。
-            string state = (hasContent ? "1|" : "0|") + signature;
+            string state = (showPanel ? "1|" : "0|") + signature;
             if (state != _panelState)
             {
                 _panelState = state;
-                if (hasContent) _panel.ShowPairs("疑似组队", lines);
+                if (showPanel) _panel.ShowPairs("疑似组队", lines);
                 else _panel.HidePairs();
             }
 

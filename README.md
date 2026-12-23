@@ -291,6 +291,8 @@ else { list_FightData.visible = false; txt_FightDataTip.text = 1035.GetLocal(...
 - 新增配置 `battlePanelAutoHide`（默认 `false`）：`showBattlePanel=true` 时进局内先自动隐藏面板，按热键可呼出；
   每局进出场把面板开关重置为配置 `showPanel`，上一局热键切换的状态不会带到下一局。
 - 修复 `showPanel=false` 时按热键唤不出面板的问题。
+- 修复没有检测到疑似组队时面板不显示占位内容的问题：无命中时显示「暂未发现疑似组队」，
+  仍可点击展开成员列表、查成员名片，热键也能正常呼出/隐藏面板。
 
 ### 1.3.0
 
